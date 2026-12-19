@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBite | Smart Canteen App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-icon">✦</span><span>SmartBite<small>Campus Canteen</small></span></a>
+      <nav>
+        <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-page="menu">☷ <span>Food Menu</span></button>
+        <button class="nav-link" data-page="cart">▣ <span>Cart <b id="cartCount">0</b></span></button>
+        <button class="nav-link" data-page="tracking">◷ <span>Order Tracking</span></button>
+        <button class="nav-link" data-page="profile">♙ <span>Profile</span></button>
+        <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-note"><b>Made for campus life</b><br>Demo prices, availability and order status are illustrative.</div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div><p class="eyebrow">SMART CANTEEN APP</p><h1 id="pageHeading">Good afternoon, Student</h1></div>
+        <div class="avatar">S</div>
+      </header>
+
+      <section class="page active" id="homePage">
+        <div class="hero">
+          <div><p class="eyebrow light">CAMPUS CANTEEN</p><h2>Your break, made easier.</h2><p>Explore the menu, check prices and place a demo order before visiting the counter.</p><button class="button white" data-page="menu">View Menu →</button></div>
+          <div class="wait-box"><small>INDICATIVE WAIT</small><strong>10–15 min</strong><small>Estimate only, not guaranteed</small></div>
+        </div>
+        <div class="section-title"><h2>Categories</h2></div>
+        <div id="homeCategories" class="chips"></div>
+        <div class="section-title"><h2>Popular today</h2><button class="text-button" data-page="menu">See all</button></div>
+        <div id="popularFoods" class="food-grid"></div>
+        <p class="footnote">Illustrative menu and prices — not actual LPU canteen data.</p>
+      </section>
+
+      <section class="page" id="menuPage">
+        <div class="panel">
+          <input class="search" id="searchInput" type="search" placeholder="⌕  Search meals, snacks, drinks">
+          <div id="menuCategories" class="chips"></div>
+          <div class="section-title"><h2>Food Menu</h2><small id="menuCount"></small></div>
+          <div id="foodGrid" class="food-grid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="detailsPage"><div class="panel" id="detailsContent"></div></section>
+
+      <section class="page" id="cartPage">
+        <div class="columns">
+          <div class="panel"><div class="section-title"><h2>Your Cart</h2><small id="cartItemsCount">0 items</small></div><div id="cartItems"></div></div>
+          <div class="panel"><h2>Order Summary</h2><div id="cartSummary"></div><div class="notice">Indicative wait: 10–15 minutes. Stock is checked again before confirmation.</div><button class="button primary full" id="checkoutButton">Proceed to Payment</button><button class="button outline full gap-top" data-page="menu">Continue Shopping</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="paymentPage">
+        <div class="columns">
+          <div class="panel"><h2>Payment</h2><div class="notice">This is a demo. Nothing will be charged.</div><h3>Choose payment option</h3>
+            <label class="payment-choice selected"><input type="radio" name="payment" value="upi" checked><span><b>UPI</b><small>Simulated successful payment</small></span></label>
+            <label class="payment-choice"><input type="radio" name="payment" value="counter"><span><b>Pay at counter</b><small>Staff-assisted, no phone needed</small></span></label>
+            <label class="payment-choice"><input type="radio" name="payment" value="card"><span><b>Card (demo failure)</b><small>Preview the payment error screen</small></span></label>
+            <button class="button primary full" id="payButton">Pay Now</button><button class="button outline full gap-top" data-page="cart">Back to Cart</button>
+          </div>
+          <div class="panel"><h2>Order Summary</h2><div id="paymentSummary"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="confirmationPage">
+        <div class="panel centered narrow"><div class="success-icon">✓</div><h2>Order confirmed</h2><p class="muted">This confirmation is simulated. Show your order number at the counter.</p><small class="eyebrow">ORDER NUMBER</small><div class="order-number" id="orderNumber">A024</div><span class="badge">Queued · payment confirmed</span><div id="confirmationItems" class="summary-list"></div><div class="notice">Indicative wait: 10–15 minutes. Estimate only, not guaranteed.</div><button class="button primary full" data-page="tracking">Track Order</button><button class="button outline full gap-top" data-page="home">Back to Home</button></div>
+      </section>
+
+      <section class="page" id="trackingPage">
+        <div class="columns">
+          <div class="panel"><p class="eyebrow">ORDER <span id="trackingNumber">A024</span> · COUNTER 2</p><h2>Your meal is being prepared</h2><span class="badge">Preparing</span><div id="progress" class="progress"></div><div class="notice">Status is simulated and would normally be updated by canteen staff.</div><button class="button primary full" data-page="home">Back to Home</button></div>
+          <div class="panel"><h2>Order details</h2><div id="trackingItems"></div><div class="summary-line total"><span>Indicative wait</span><b>10–15 min</b></div><p class="muted small">Collect your order at Counter 2 when it is marked Ready for Pickup.</p><button class="button outline full" id="advanceStatus">Demo: Advance Order Status</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="profilePage">
+        <div class="columns">
+          <div class="panel"><div class="profile-head"><div class="avatar large">S</div><div><h2>Student</h2><p class="muted">College student · demo profile</p></div></div><h3>Preferences</h3><label class="toggle-row"><span><b>Healthy options first</b><small>Show healthy items at the top</small></span><input id="healthyPreference" type="checkbox"></label><label class="toggle-row"><span><b>Vegetarian only</b><small>Hide non-vegetarian items</small></span><input id="vegPreference" type="checkbox"></label><button class="button outline full gap-top" data-page="settings">Settings →</button></div>
+          <div class="panel"><h2>Order History</h2><div id="orderHistory"><p class="muted">Demo orders will appear here after placing an order.</p></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="panel narrow"><h2>Settings</h2><label class="toggle-row"><span><b>Order-ready alerts</b><small>Demo notification preference</small></span><input type="checkbox" checked></label><label class="form-row">Student name<input id="studentName" value="Student"></label><label class="form-row">Language<select id="language"><option>English</option><option>Hindi</option></select></label><div class="notice">For payment or ordering assistance, ask canteen staff. This prototype does not process real payments.</div><button class="button primary" id="saveSettings">Save Settings</button><button class="button outline" data-page="profile">Back to Profile</button></div>
+      </section>
+
+      <section class="page" id="errorPage">
+        <div class="panel centered narrow"><div class="error-icon">×</div><h2>Payment failed</h2><p class="muted">We could not confirm your payment.</p><div class="notice error">Your cart and reference are saved. Check your payment app before retrying. If money was deducted, show your reference to counter staff. Do not pay again until you confirm the status.</div><div class="summary-line"><span>Order reference</span><b id="errorReference">R024</b></div><div class="summary-line"><span>Amount</span><b id="errorAmount">₹0</b></div><button class="button primary full" id="retryButton">Retry Payment</button><button class="button outline full gap-top" data-page="cart">Back to Cart</button><p class="footnote">Simulated error state — no real transaction occurred.</p></div>
+      </section>
+      <p class="footnote">SmartBite is a student project prototype. No real payments or live stock data are connected.</p>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button data-page="home" class="active">⌂<small>Home</small></button><button data-page="menu">☷<small>Menu</small></button><button data-page="cart">▣<small>Cart</small></button><button data-page="profile">♙<small>Profile</small></button></nav>
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
